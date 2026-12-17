@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Student Directory</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">CAMPUS MANAGEMENT</p>
+                <h1>Student Directory</h1>
+                <p class="subtitle">Manage student information with Flask and SQLite.</p>
+            </div>
+            <a class="button primary" href="{{ url_for('add') }}">+ Add Student</a>
+        </header>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+        <section class="summary">
+            <span class="summary-label">REGISTERED STUDENTS</span>
+            <strong>{{ data|length }}</strong>
+        </section>
+        <section class="student-grid">
+            {% for student in data %}
+                <article class="student-card">
+                    <div class="avatar">{{ student['name'][0]|upper }}</div>
+                    <div class="student-info">
+                        <h2>{{ student['name'] }}</h2>
+                        <p class="student-number">{{ student['student_no'] }}</p>
+                        <span class="major-tag">{{ student['major'] }}</span>
+                    </div>
+                    <div class="actions">
+                        <a class="button secondary" href="{{ url_for('edit', id=student['id']) }}">Edit</a>
+                        <form method="POST" action="{{ url_for('delete', id=student['id']) }}" onsubmit="return confirm('Delete this student?');">
+                            <button class="button danger" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </article>
+            {% else %}
+                <div class="empty-state">
+                    <h2>No students yet</h2>
+                    <p>Add the first student to get started.</p>
+                </div>
+            {% endfor %}
+        </section>
+        <footer>Python Flask · SQLite · CRUD Application</footer>
+    </main>
+</body>
+</html>
