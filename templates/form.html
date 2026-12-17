@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'Edit Student' if student else 'Add Student' }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container form-container">
+        <a class="back-link" href="{{ url_for('index') }}">← Back to directory</a>
+        <section class="form-panel">
+            <p class="eyebrow">STUDENT INFORMATION</p>
+            <h1>{{ 'Edit Student' if student else 'Add Student' }}</h1>
+            <p class="subtitle">Enter the student details below.</p>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+            <form method="POST" class="student-form">
+                <label for="student_no">Student Number</label>
+                <input id="student_no" name="student_no" value="{{ student['student_no'] if student else '' }}" {% if student %}readonly{% else %}required{% endif %}>
+                <label for="name">Full Name</label>
+                <input id="name" name="name" value="{{ student['name'] if student else '' }}" required>
+                <label for="major">Major</label>
+                <input id="major" name="major" value="{{ student['major'] if student else '' }}" required>
+                <div class="form-actions">
+                    <button class="button primary" type="submit">{{ 'Update Student' if student else 'Save Student' }}</button>
+                    <a class="button secondary" href="{{ url_for('index') }}">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
